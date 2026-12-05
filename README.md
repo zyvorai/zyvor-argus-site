@@ -4,6 +4,15 @@ Autonomous QA for your releases.
 
 This repository hosts the public download page and binary releases for Zyvor Argus. Source is private. For container images, email sales@zyvor.dev.
 
+## Install and uninstall the Mac app
+
+Apple silicon. Download the DMG from the [releases page](https://github.com/zyvorai/zyvor-argus-site/releases), open it and drag **Zyvor Argus** to Applications. The app runs its own server on this Mac only. On first run it downloads a test browser (several hundred MB), so it needs an internet connection once.
+
+To uninstall, quit from the menu (closing the window only hides it) and delete the app from Applications. To remove its data too, delete:
+
+- `~/Library/Application Support/ZyvorArgus/` (settings, licence key, your tests and reports, and the downloaded browser)
+- `~/Library/WebKit/dev.zyvor.argus.desktop/`, `~/Library/Caches/dev.zyvor.argus.desktop/` and `~/Library/Preferences/dev.zyvor.argus.desktop.plist`
+
 ## License
 
 Zyvor Argus is licensed under the Zyvor Production Licence v2.0. A 30-day trial is available on request from sales@zyvor.dev (a paid evaluation Order at no charge); production and any other use needs a paid Order, see [pricing](https://zyvor.dev/pricing). See [LICENSE](LICENSE) and [NOTICE](NOTICE). Price: INR 24,999 per year (Argus Professional) incl. 18% GST in India. Buy: https://zyvor.dev/buy#argus. Orders of USD 5,000 or more and quotes are invoiced in USD through Skydo. Sales: sales@zyvor.dev
