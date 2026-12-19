@@ -1,72 +1,112 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Zyvor Argus · Zyvor</title><meta name="description" content="Argus finds requirements, generates browser tests, runs them after every deployment, detects regressions and reports what matters."><meta name="color-scheme" content="dark"><meta name="theme-color" content="#000000">
-<meta property="og:type" content="website"><meta property="og:title" content="Zyvor Argus · Zyvor"><meta property="og:description" content="Argus finds requirements, generates browser tests, runs them after every deployment, detects regressions and reports what matters."><meta property="og:url" content="https://zyvorai.github.io/zyvor-argus-site/">
-<meta name="twitter:card" content="summary"><link rel="icon" href="favicon.svg" type="image/svg+xml"><style>
-:root{color-scheme:dark;--bg:#000;--s1:#1d1d1f;--s2:#161617;--t1:#f5f5f7;--t2:#a1a1a6;--t3:#86868b;--blue:#2997ff;--blue2:#0071e3;--line:rgba(255,255,255,.1)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--t1);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
-nav{position:sticky;top:0;z-index:10;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 980px)/2));background:rgba(22,22,23,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);font-size:12px}
-nav .brand{font-weight:600;font-size:17px;color:var(--t1)}nav .links{display:flex;gap:28px}nav .links a{color:var(--t2)}nav .links a:hover{color:var(--t1);text-decoration:none}
-.hero{position:relative;text-align:center;padding:96px 22px 72px;overflow:hidden}
-.hero:before{content:"";position:absolute;left:50%;top:-220px;width:1100px;height:700px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(41,151,255,.22),rgba(41,151,255,.06) 55%,transparent 75%);pointer-events:none}
-.eyebrow{position:relative;font-size:21px;font-weight:600;color:var(--t2);margin:0 0 12px;letter-spacing:.01em}
-h1{position:relative;text-wrap:balance;font-size:clamp(44px,7.4vw,88px);line-height:1.03;letter-spacing:-.03em;font-weight:700;margin:0 auto 22px;max-width:980px;background:linear-gradient(180deg,#fff 30%,#86868b 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{position:relative;font-size:clamp(19px,2.4vw,28px);line-height:1.2;color:var(--t2);max-width:760px;margin:0 auto 34px;font-weight:400;letter-spacing:.004em}
-.cta{position:relative;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;border-radius:980px;padding:12px 24px;font-size:17px;line-height:1.2;background:var(--blue2);color:#fff;transition:background .2s}.btn:hover{background:#0077ed;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--blue)}.btn.ghost:hover{background:rgba(41,151,255,.12)}
-.term{position:relative;max-width:760px;margin:64px auto 0;text-align:left;background:linear-gradient(180deg,#1d1d1f,#111113);border:1px solid var(--line);border-radius:16px;box-shadow:0 40px 120px rgba(41,151,255,.12),0 10px 40px rgba(0,0,0,.6);overflow:hidden}
-.term .bar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
-.term .bar i{width:12px;height:12px;border-radius:50%;display:block}.term .bar i:nth-child(1){background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
-.term .bar span{margin-left:10px;color:var(--t3);font-size:12px}
-.term pre{margin:0;padding:22px 24px;font:14.5px/1.7 ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;color:var(--t1);overflow:auto}.term .p{color:var(--blue)}.term .c{color:var(--t3)}
-section{padding:96px 22px;max-width:1080px;margin:0 auto}
-h2{font-size:clamp(34px,5vw,56px);line-height:1.07;letter-spacing:-.025em;font-weight:700;margin:0 0 14px;text-align:center}
-.lead{font-size:clamp(18px,2.2vw,24px);line-height:1.3;color:var(--t2);text-align:center;max-width:720px;margin:0 auto 56px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-.card{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:30px 28px;transition:transform .3s,border-color .3s}.card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.2)}
-.card h3{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 10px}.card p{margin:0;color:var(--t2);font-size:17px}
-.run{display:grid;gap:16px;max-width:760px;margin:0 auto}
-.cmd{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
-.cmd div{min-width:0}.cmd small{display:block;color:var(--t3);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}.cmd code{font:14.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--t1);word-break:break-all}
-button.copy{flex:none;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--blue);border-radius:980px;padding:7px 16px;font:14px -apple-system,sans-serif}button.copy:hover{background:rgba(41,151,255,.12)}
-.dl{display:grid;gap:16px;max-width:760px;margin:0 auto}
-.file{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:22px 26px}
-.file h3{margin:0;font-size:21px}.file p{margin:2px 0 0;color:var(--t3);font-size:14px}.file code{display:block;margin-top:8px;color:var(--t3);font:12px ui-monospace,Menlo,monospace;word-break:break-all}
-.license{background:linear-gradient(180deg,#0d0d0e,#000);border:1px solid var(--line);border-radius:28px;padding:56px 28px;text-align:center;max-width:900px;margin:0 auto}
-.license p{max-width:640px;margin:0 auto 28px;color:var(--t2);font-size:19px}
-footer{border-top:1px solid var(--line);padding:28px 22px 44px;color:var(--t3);font-size:12px;text-align:center}footer a{color:var(--t2)}
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.card{transition:none}}
-@media (max-width:640px){nav .links a:not(.keep){display:none}section{padding:64px 20px}.hero{padding-top:64px}}
-</style><link rel="stylesheet" href="assets/zyvor-buyer.css"><script>document.documentElement.classList.add("js")</script></head><body>
-<nav><span class="brand">Zyvor Argus</span><span class="links"><a href="#features">Overview</a><a href="#run">Run</a><a href="#download">Download</a><a class="keep" href="#pricing">Buy</a></span></nav>
-<header class="hero"><p class="eyebrow">Autonomous QA</p><h1>Every release,<br>tested while you sleep.</h1><p class="sub">Argus finds requirements, generates browser tests, runs them after every deployment, detects regressions and reports what matters.</p>
-<div class="buyer" role="group" aria-label="Get Argus">
-  <div class="actions">
-    <a class="btn primary" href="https://github.com/zyvorai/zyvor-argus-site/releases/download/desktop-v0.2.0/ZyvorArgus-0.2.0.dmg">Download Argus 0.2.0 for Mac</a>
-    <a class="btn ghost" href="https://zyvor.dev/contact?intent=trial&amp;product=argus" rel="noopener">Ask for a 30-day trial</a>
-    <a class="btn ghost" href="https://zyvor.dev/buy" rel="noopener">Buy a license</a>
-  </div>
-  <p class="sub">ZyvorArgus-0.2.0.dmg · 119 MB · <a href="https://zyvor.dev/pricing" rel="noopener">See current prices</a></p>
-  <p class="trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><strong>Verified by Apple:</strong> Developer ID signed and notarized. This covers the Mac download, ZyvorArgus-0.2.0.dmg, which is signed, notarized by Apple and stapled. The Linux enterprise build and container image are not part of this notarization.</span></p>
-  <ul class="reqs"><li>Mac app for Apple silicon, macOS 11 or later. Licensed under the Zyvor Production Licence v2.0. A 30-day trial is available on request from sales@zyvor.dev; production and any other use needs a paid Order.</li><li>This download is the Argus desktop app. For servers, see the <a href="#download">Linux enterprise trial build</a> below, or <a href="#run">ask for a container image</a>.</li></ul>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>Zyvor Argus · Specs in. Tests out. Know what broke.</title>
+<meta name="description" content="Argus: requirements to Playwright tests to Mission Control. Scored requirements, generated tests, self-healing autofix, contract and authorized security checks, with a CLI, dashboard, GitHub Action, MCP server and a notarized Mac app.">
+<link rel="canonical" href="https://zyvorai.github.io/zyvor-argus-site/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zyvor Argus">
+<meta property="og:title" content="Zyvor Argus · Specs in. Tests out. Know what broke.">
+<meta property="og:description" content="Autonomous QA: requirements traced to Playwright tests, run on every deploy, in Mission Control. Notarized Mac app with a 30-day trial.">
+<meta property="og:url" content="https://zyvorai.github.io/zyvor-argus-site/">
+<meta property="og:image" content="https://zyvorai.github.io/zyvor-argus-site/social/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zyvor Argus: Specs in. Tests out. Know what broke. The window shows Mission Control with sample data.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zyvor Argus · Specs in. Tests out. Know what broke.">
+<meta name="twitter:description" content="Autonomous QA: requirements traced to Playwright tests, run on every deploy, in Mission Control. Notarized Mac app with a 30-day trial.">
+<meta name="twitter:image" content="https://zyvorai.github.io/zyvor-argus-site/social/og.png">
+<meta name="twitter:image:alt" content="Zyvor Argus: Specs in. Tests out. Know what broke. The window shows Mission Control with sample data.">
+<link rel="stylesheet" href="assets/landing.css">
+<style>:root{--accent-btn:#0071e3;--accent-ink:#0071e3;--accent-grad-a:#2997ff;--accent-grad-b:#5ac8fa}.hero{background:radial-gradient(900px 460px at 50% -120px,rgba(41,151,255,.22),transparent 70%)}.hero .icon{width:128px;height:128px;border-radius:0;box-shadow:none;filter:drop-shadow(0 18px 40px rgba(41,151,255,.35))}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Zyvor Argus","applicationCategory":"DeveloperApplication","operatingSystem":"macOS (desktop app), Linux, macOS (CLI)","softwareVersion":"0.2.0","downloadUrl":"https://github.com/zyvorai/zyvor-argus-site/releases/tag/desktop-v0.2.0","url":"https://zyvorai.github.io/zyvor-argus-site/","description":"Argus: requirements to Playwright tests to Mission Control. Scored requirements, generated tests, self-healing autofix, contract and authorized security checks, with a CLI, dashboard, GitHub Action, MCP server and a notarized Mac app.","image":"https://zyvorai.github.io/zyvor-argus-site/social/og.png","publisher":{"@type":"Organization","name":"Zyvor AI Labs Private Limited","url":"https://zyvor.dev"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="./" aria-label="Zyvor Argus home"><img src="favicon.svg" width="26" height="26" alt=""><span>Argus</span></a>
+  <nav aria-label="Primary"><ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#specs">Specs</a></li><li><a href="#start">Get started</a></li><li><a href="#pricing">Plans</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+  <a class="btn small primary" href="#start">Download</a>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="top">
+  <img class="icon" src="assets/argus-icon.svg" width="128" height="128" alt="Argus app icon">
+  <p class="eyebrow">Zyvor · autonomous QA</p>
+  <h1 id="top">Argus</h1>
+  <p class="tagline">Specs in. Tests out. Know what broke.</p>
+  <p class="promise"><strong>Autonomous QA for the real world.</strong> Argus reads your requirements, scores them, generates Playwright tests, runs them on every deploy and shows what broke, in Mission Control, a live ops console.</p>
+  <p class="cta"><a class="btn primary" href="#start">Download for Mac</a><a class="textlink" href="#pricing">Plans and trial</a></p>
+  <p class="fine">Apple silicon · macOS 11 or later · notarized · The app runs without a key. For a 30-day trial key, email sales@zyvor.dev.</p>
+  <figure class="shot hero-shot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/hero-img-dark-1200.webp 1200w" sizes="(min-width:1080px) 1040px, 100vw"><img src="assets/img/hero-img-light-1200.webp" srcset="assets/img/hero-img-light-1200.webp 1200w" sizes="(min-width:1080px) 1040px, 100vw" width="1440" height="900" alt="Argus Mission Control: an All systems go banner, six tiles for pods, replicas, last QA run, pass rate, next smoke run and knowledge, and a list of workloads." fetchpriority="high" decoding="async"></picture><figcaption>Mission Control. Sample data, not a real cluster.</figcaption></figure>
+</section>
+
+<section class="band" aria-label="Overview">
+  <h2>One console. Every signal.</h2>
+  <p>Requirements, testing, contracts and security, without five separate products. The same Mission Control runs in your browser or as a Mac app.</p>
+</section>
+
+<div id="features">
+<h2 class="sr">Features</h2>
+<section class="feature" id="how" aria-labelledby="h-how"><div class="grid"><div class="copy"><p class="eyebrow">How it works</p><h3 id="h-how">From a spec to a trusted signal.</h3><p>Requirements from GitHub, PDF, email, Jira or transcripts are parsed, versioned and scored. A LangGraph pipeline generates Playwright specs and runs them on every deploy. When a run fails, autofix proposes a repair and re-runs.</p></div><figure class="shot"><picture><img src="assets/img/how-light-1200.webp" srcset="assets/img/how-light-1200.webp 1200w, assets/img/how-light-1800.webp 1800w" sizes="(min-width:960px) 62vw, 100vw" width="3200" height="1264" alt="Diagram: specs from GitHub, PDF, email, Jira and transcripts feed a pipeline, then Playwright, then Mission Control, with an autofix loop." loading="lazy" decoding="async"></picture><figcaption>How Argus fits together. Diagram.</figcaption></figure></div></section>
+<section class="feature flip" id="capabilities" aria-labelledby="h-capabilities"><div class="grid"><div class="copy"><p class="eyebrow">Capabilities</p><h3 id="h-capabilities">Everything QA, one console.</h3><p>Versioned, scored requirements with every generated test linked to a requirement version. An OpenAPI contract test, breaking-change diff and HAR consumer verify. Authorized misconfig, CVE, SCA, DAST, LLM red-team and chaos jobs with an audit trail.</p></div><figure class="shot"><picture><img src="assets/img/capabilities-light-1200.webp" srcset="assets/img/capabilities-light-1200.webp 1200w, assets/img/capabilities-light-1800.webp 1800w" sizes="(min-width:960px) 62vw, 100vw" width="3200" height="1216" alt="Diagram: Requirements, Testing, Contracts and Security capabilities at a glance." loading="lazy" decoding="async"></picture><figcaption>Capabilities at a glance. Diagram.</figcaption></figure></div></section>
+<section class="feature" id="vs" aria-labelledby="h-vs"><div class="grid"><div class="copy"><p class="eyebrow">Compared</p><h3 id="h-vs">Keep Playwright, lose the busywork.</h3><p>Argus runs Playwright underneath. Tests are generated from requirements, broken selectors get an autofix suggestion, and flaky tests are quarantined with a TTL and owner. Choose plain Playwright if you have a small, stable suite your engineers already own and no need for requirement tracing.</p></div><figure class="shot"><picture><img src="assets/img/vs-light-1200.webp" srcset="assets/img/vs-light-1200.webp 1200w, assets/img/vs-light-1800.webp 1800w" sizes="(min-width:960px) 62vw, 100vw" width="3200" height="1580" alt="Comparison of Argus with a hand-written Playwright suite in CI." loading="lazy" decoding="async"></picture><figcaption>Argus against a hand-written Playwright suite. Diagram.</figcaption></figure></div></section>
 </div>
-<div class="term" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>Terminal</span></div><pre><span class="c"># Download the release, or request a container image</span>
-<span class="p">$</span> mail sales@zyvor.dev</pre></div></header>
-<section class="outcomes" aria-labelledby="outcomes-h">
-  <h2 id="outcomes-h">What you get.</h2>
-  <ul class="tiles"><li class="tile"><h3>Tests written for you</h3><p>Reads requirements from GitHub and generates browser tests for each one.</p></li><li class="tile"><h3>Checks every deployment</h3><p>Runs the suite after every deployment, not just in CI.</p></li><li class="tile"><h3>Clear reports on what broke</h3><p>Detects what changed between releases and says what failed and why.</p></li></ul>
+
+<section class="more" aria-labelledby="more-h">
+  <h2 id="more-h">Wherever you run it.</h2>
+  <div class="cards"><div class="card"><h3>CLI</h3><p><code>argus test exec --grep @smoke</code> gives a first green run with no LLM key. Smoke tests, rule-based parsing and most dashboard actions need none.</p></div><div class="card"><h3>GitHub Action</h3><p>The action.yml in the repository runs Argus Playwright-based QA checks against any target URL from any CI/CD pipeline.</p></div><div class="card"><h3>MCP server</h3><p>Exposes a subset of Mission Control's /api/v2 job API to MCP-capable chat agents.</p></div><div class="card"><h3>Mac app</h3><p>Mission Control as a native app. Its backend, Node and Playwright are bundled, and it can point at a remote Mission Control URL.</p></div></div>
 </section>
-<section id="features"><h2 class="rv">Everything you need.</h2><p class="lead rv">Zyvor Argus at a glance.</p><div class="grid"><div class="card rv"><h3>Finds requirements</h3><p>Reads requirements from GitHub and turns them into test plans.</p></div><div class="card rv"><h3>Writes the tests</h3><p>Generates browser tests automatically for each requirement.</p></div><div class="card rv"><h3>Runs after deploy</h3><p>Executes the suite after every deployment, not just in CI.</p></div><div class="card rv"><h3>Catches regressions</h3><p>Detects what changed and what broke between releases.</p></div><div class="card rv"><h3>Actionable reports</h3><p>Clear reports that say what failed and why.</p></div><div class="card rv"><h3>Desktop and server</h3><p>A native Mac app, a Linux enterprise build and a container image.</p></div></div></section>
-<section id="run"><h2 class="rv">Run it anywhere.</h2><p class="lead rv">Container images are available on request: email <a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a>.</p></section>
-<section id="download"><h2 class="rv">Download.</h2><p class="lead rv">Release binaries, with checksums so you can verify them.</p><div class="dl"><div class="file rv"><div><h3>Argus Desktop for macOS</h3><p>Version 0.2.0 · 119 MB · ZyvorArgus-0.2.0.dmg</p><code>SHA-256 2dc533e7b16b837e5b92febe325dbbc0d694d145172c9fda15fa22eee36ce91c</code></div><a class="btn" href="https://github.com/zyvorai/zyvor-argus-site/releases/download/desktop-v0.2.0/ZyvorArgus-0.2.0.dmg">Download</a></div><div class="file rv"><div><h3>Argus Enterprise for Linux (trial build)</h3><p>Version 1.1.1 · 83 MB · argus-enterprise-1.1.1-ent-trial-linux-amd64.tar.gz</p><code>SHA-256 5eb65444ea3eec8d84334071769acb98a01e914b2ecee933d02fe85dc15dbcc0</code></div><a class="btn" href="https://github.com/zyvorai/zyvor-argus-site/releases/download/v1.1.1-ent-trial/argus-enterprise-1.1.1-ent-trial-linux-amd64.tar.gz">Download</a></div></div></section>
-<section class="buy-pointer" id="pricing" aria-labelledby="pricing-h">
-  <h2 id="pricing-h">Prices and licenses</h2>
-  <p>Current prices, in your currency where available, are on zyvor.dev. A 30-day trial is available on request from sales@zyvor.dev (a paid evaluation Order at no charge); production and any other use needs a paid Order under the Zyvor Production Licence v2.0.</p>
-  <p class="cta"><a class="btn primary" href="https://zyvor.dev/buy" rel="noopener">Buy a license</a><a class="btn ghost" href="https://zyvor.dev/contact?intent=trial&amp;product=argus" rel="noopener">Ask for a 30-day trial</a><a class="textlink" href="https://zyvor.dev/pricing" rel="noopener">See current prices</a></p>
+
+<section class="privacy" aria-labelledby="privacy-h">
+  <h2 id="privacy-h">Boundaries, stated.</h2>
+  <div class="cards"><div class="card"><h3>No key for smoke</h3><p>Add an LLM provider only when you want richer generation and analysis.</p></div><div class="card"><h3>Authorized security only</h3><p>Security jobs are engagement-gated, with an audit trail and a sandboxed PoC.</p></div><div class="card"><h3>30-day trial on request</h3><p>Production and any other use needs a paid Order. See the plans below and the LICENSE.</p></div></div>
 </section>
-<footer class="footer-links">© 2026 Zyvor AI Labs Private Limited · <a href="https://zyvor.dev">zyvor.dev</a> · <a href="https://zyvor.dev/pricing">Prices</a> · <a href="LICENSE">Zyvor Production Licence v2.0</a> · <a href="mailto:sales@zyvor.dev">Support and sales: sales@zyvor.dev</a></footer>
-<script>document.documentElement.classList.add('js');document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400)}).catch(function(){})})});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});</script></body></html>
+
+<section class="specs" id="specs" aria-labelledby="specs-h">
+  <h2 id="specs-h">Specs and requirements.</h2>
+  <dl class="specs-grid"><div class="spec"><dt>Mac app</dt><dd>0.2.0<small>Apple silicon, macOS 11 or later. Signed and notarized. Chromium (about 100 MB) downloads on first launch.</small></dd></div><div class="spec"><dt>Server and CLI</dt><dd>On request<small>Linux enterprise builds and the container image are provided on request: sales@zyvor.dev.</small></dd></div><div class="spec"><dt>Container</dt><dd>On request<small>Not part of the Apple notarization below.</small></dd></div><div class="spec"><dt>Test runner</dt><dd>Playwright<small>Tests are generated as .spec.ts files.</small></dd></div><div class="spec"><dt>Licence</dt><dd>Zyvor Production Licence v2.0<small>Source-available. A 30-day trial is available on request.</small></dd></div><div class="spec"><dt>Source</dt><dd>Private<small>This repository publishes the website and the Mac app downloads.</small></dd></div></dl>
+  <div class="limit" role="note"><h3>Honest limits</h3><p>The Mac app is a young line (0.2.0) for Apple silicon only. Argus does not replace a hand-written suite your team already owns and trusts. Security checks are authorized, engagement-gated jobs; what DAST covers and what it defers is described in the product documentation, available from sales@zyvor.dev.</p></div>
+</section>
+
+<section class="steps" id="start" aria-labelledby="steps-h">
+  <h2 id="steps-h">Get started in three steps.</h2>
+  <ol><li><h3>Download</h3><p>Get <code>ZyvorArgus-0.2.0.dmg</code> from the release page. The SHA-256 is below and in <code>ZyvorArgus-0.2.0.dmg.sha256</code>.</p></li><li><h3>Install</h3><p>Open the DMG and drag Zyvor Argus to Applications. It needs Apple silicon and <b>macOS 11 or later</b>.</p></li><li><h3>Ask for a trial key</h3><p>Write to <a href="mailto:sales@zyvor.dev?subject=Argus%20trial%20key">sales@zyvor.dev</a> for a 30-day trial key (a paid evaluation Order at no charge).</p></li></ol>
+  <div class="sha"><p>Zyvor Argus 0.2.0 for Mac · SHA-256</p><pre><code id="sha">2dc533e7b16b837e5b92febe325dbbc0d694d145172c9fda15fa22eee36ce91c</code></pre><p>Verify: <code>echo "2dc533e7b16b837e5b92febe325dbbc0d694d145172c9fda15fa22eee36ce91c  ZyvorArgus-0.2.0.dmg" | shasum -a 256 -c</code></p></div>
+<p class="cta"><a class="btn primary" href="https://github.com/zyvorai/zyvor-argus-site/releases/download/desktop-v0.2.0/ZyvorArgus-0.2.0.dmg">Download ZyvorArgus-0.2.0.dmg</a><a class="textlink" href="https://github.com/zyvorai/zyvor-argus-site/releases/tag/desktop-v0.2.0">Release page</a></p>
+
+</section>
+
+<section class="pricing" id="pricing" aria-labelledby="pricing-h">
+  <div class="inner">
+  <h2 id="pricing-h" style="text-align:left">Plans.</h2>
+  <p class="lead">One annual subscription covers product access, updates and upgrades, and the stated support level. <b>Professional is ₹24,999 for 12 months in India, one payment, including 18% GST; USD 252 for 12 months excluding tax elsewhere.</b> Enterprise and Premium are quoted by sales (<a href="https://zyvor.dev/buy">Buy / get a quote</a> or <a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a>). Prices: INR incl. 18% GST in India; US dollars excl. tax elsewhere (VAT, GST or sales tax added where applicable). Pay online by UPI, card or netbanking; international cards work (charged in rupees); or request a US-dollar invoice by bank transfer. 30-day trial key available.</p>
+<p class="lead">A 30-day trial key for the Mac app is available on request (a paid evaluation Order at no charge) from <a href="mailto:sales@zyvor.dev?subject=Argus%20trial%20key">sales@zyvor.dev</a>.</p>
+<p class="cta"><a class="btn primary" href="https://rzp.io/rzp/emJ1Pij" rel="noopener">Buy Professional · ₹24,999 / year (USD 252 outside India)</a><a class="btn ghost" href="https://zyvor.dev/schedule?utm_source=pages&amp;utm_medium=argus&amp;utm_campaign=landing" rel="noopener">Book a demo</a></p>
+<p class="fine">Terms: <a href="LICENSE">LICENSE</a> · <a href="https://zyvor.dev/pricing" rel="noopener">current prices</a>.</p>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Questions, answered.</h2>
+  <details><summary>Do I need an LLM key?</summary><p>No for smoke tests, rule-based parsing and most dashboard actions. Add a provider for richer generation and analysis.</p></details>
+<details><summary>Is there a trial?</summary><p>The Mac app has a 30-day trial key from sales@zyvor.dev. A commercial license is required for production use.</p></details>
+<details><summary>Will macOS warn me when I open Argus?</summary><p>No. The Mac download, ZyvorArgus-0.2.0.dmg, is signed with a Developer ID, notarized by Apple and stapled. The SHA-256 is on this page and the release page. The Linux enterprise build and container image are not part of this notarization.</p></details>
+<details><summary>Which Macs?</summary><p>Apple silicon, macOS 11 or later.</p></details>
+<details><summary>Does it replace Playwright?</summary><p>No. It generates and runs Playwright tests. Plain Playwright is the better choice for a small, stable suite your engineers already own.</p></details>
+<details><summary>Is the security testing safe?</summary><p>Jobs are authorized and engagement-gated, with an audit trail and a sandboxed PoC.</p></details>
+<details><summary>Is the screenshot a real cluster?</summary><p>No. Mission Control is shown with sample data.</p></details>
+</section>
+</main>
+<footer class="footer"><p><strong>Zyvor Argus</strong> · This repository publishes the website and the Mac app downloads. The source is private.</p><p class="links"><a href="https://github.com/zyvorai/zyvor-argus-site/releases/tag/desktop-v0.2.0">Release</a><a href="LICENSE">LICENSE</a><a href="https://zyvor.dev/pricing">Prices</a><a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a></p><p>© 2026 Zyvor AI Labs Private Limited · <a href="https://zyvor.dev">zyvor.dev</a> · Zyvor Production Licence v2.0</p></footer>
+</body>
+</html>
