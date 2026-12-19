@@ -207,3 +207,15 @@ section{position:relative}
 .plan .for{margin:16px 0 22px;font-size:16px}
 .plan .cta{margin:auto 0 0;justify-content:flex-start}
 .plan .cta .btn{font-size:16px;min-height:44px;padding:0 22px}
+
+.tour{padding:96px 20px;max-width:var(--wide);margin:0 auto;text-align:center}
+.tour h2{margin:0;font-size:clamp(32px,5vw,56px);line-height:1.05;font-weight:700;letter-spacing:-.032em;word-spacing:.05em;text-wrap:balance}
+.tour .lede{margin:18px auto 48px;max-width:46ch;font-size:clamp(17px,2vw,21px);color:var(--dim);line-height:1.4}
+.tour-grid{display:grid;gap:44px 28px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.tour figure{margin:0}
+.tour figure.wide{grid-column:1/-1;max-width:1100px;margin:0 auto;width:100%}
+.tour figure.phone{grid-column:1/-1;max-width:300px;margin:0 auto}
+.tour img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:var(--shot-shadow);background:var(--surface)}
+.tour figcaption{margin:16px auto 0;max-width:46ch;font-size:15px;line-height:1.4;color:var(--dim)}
+.tour figcaption b{display:block;margin-bottom:2px;font-size:17px;font-weight:600;letter-spacing:-.01em;color:inherit}
+@media (max-width:860px){.tour-grid{grid-template-columns:1fr}}
