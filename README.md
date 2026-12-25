@@ -1,3 +1,5 @@
+<img src="docs/assets/hero.svg" width="100%" alt="Zyvor Argus: Autonomous QA for your releases.">
+
 # Zyvor Argus
 
 Autonomous QA for your releases.
