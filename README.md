@@ -1,5 +1,7 @@
 <img src="docs/assets/hero.svg" width="100%" alt="Zyvor Argus: Autonomous QA for your releases.">
 
+**From requirement to test to verdict, on every deploy.**
+
 # Zyvor Argus
 
 Argus reads your requirements, scores them, generates Playwright tests, runs them on each deploy and shows what broke in a live console. It is for teams that want QA tied to requirements. [Website](https://zyvorai.github.io/zyvor-argus-site/) · [Download for Mac](https://github.com/zyvorai/zyvor-argus-site/releases/latest)
