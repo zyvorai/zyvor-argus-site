@@ -15,4 +15,6 @@ To uninstall, quit from the menu (closing the window only hides it) and delete t
 
 ## License
 
+**Free, with no order** ([Argus Site Free Use Addendum](FREE-USE-ADDENDUM.md)): evaluate on any number of nodes for 60 days (no production use), or run up to 3 nodes, production included. This applies where other text here says a paid order is needed.
+
 Zyvor Argus is licensed under the Zyvor Production Licence v2.0. A 30-day trial is available on request from sales@zyvor.dev (a paid evaluation Order at no charge); production and any other use needs a paid Order, see [pricing](https://zyvor.dev/pricing). See [LICENSE](LICENSE) and [NOTICE](NOTICE). Price: INR 24,999 per year (Argus Professional) incl. 18% GST in India. Buy: https://zyvor.dev/buy#argus. Orders of USD 5,000 or more and quotes are invoiced in USD through Skydo. Sales: sales@zyvor.dev
