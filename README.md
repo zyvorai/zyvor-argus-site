@@ -15,8 +15,12 @@ To uninstall, quit from the menu (closing the window only hides it) and delete t
 - `~/Library/Application Support/ZyvorArgus/` (settings, licence key, your tests and reports, and the downloaded browser)
 - `~/Library/WebKit/dev.zyvor.argus.desktop/`, `~/Library/Caches/dev.zyvor.argus.desktop/` and `~/Library/Preferences/dev.zyvor.argus.desktop.plist`
 
-## License
+## Licence
 
-**Free, with no order** ([Argus Site Free Use Addendum](FREE-USE-ADDENDUM.md)): evaluate on any number of nodes for 60 days (no production use), or run up to 3 nodes, production included. This applies where other text here says a paid order is needed.
+**Free** on up to 3 nodes for your own use, production included.\
+**Free to evaluate** for 60 days on any number of nodes (not for production).\
+**Anything else** needs a paid order: [pricing](https://zyvor.dev/pricing) · sales@zyvor.dev
 
-Zyvor Argus is licensed under the Zyvor Production Licence v2.0. Under the [Free Use Addendum](FREE-USE-ADDENDUM.md), evaluation is free for 60 days on any number of nodes (no production use), and use on up to 3 nodes for your own internal operations, production included, is free; beyond that a paid Order is needed; use beyond the free grants of the [Free Use Addendum](FREE-USE-ADDENDUM.md) needs a paid Order, see [pricing](https://zyvor.dev/pricing). See [LICENSE](LICENSE) and [NOTICE](NOTICE). Price: INR 24,999 per year (Argus Professional) incl. 18% GST in India. Buy: https://zyvor.dev/buy#argus. Orders of USD 5,000 or more and quotes are invoiced in USD through Skydo. Sales: sales@zyvor.dev
+Source-available under the [Zyvor Production Licence v2.0](LICENSE) with the
+[Free Use Addendum](FREE-USE-ADDENDUM.md). Those files are the terms; this is a summary.
+Earlier releases keep the licence they shipped with.
