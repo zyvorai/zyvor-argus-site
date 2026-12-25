@@ -2,13 +2,13 @@
 
 # Zyvor Argus
 
-Autonomous QA for your releases.
+Argus reads your requirements, scores them, generates Playwright tests, runs them on each deploy and shows what broke in a live console. It is for teams that want QA tied to requirements. [Website](https://zyvorai.github.io/zyvor-argus-site/) · [Download for Mac](https://github.com/zyvorai/zyvor-argus-site/releases/latest)
 
 This repository hosts the public download page and binary releases for Zyvor Argus. Source is private. For container images, email sales@zyvor.dev.
 
 ## Install and uninstall the Mac app
 
-Apple silicon. Download the DMG from the [releases page](https://github.com/zyvorai/zyvor-argus-site/releases), open it and drag **Zyvor Argus** to Applications. The app runs its own server on this Mac only. On first run it downloads a test browser (several hundred MB), so it needs an internet connection once.
+Needs a Mac with Apple silicon and macOS 11 or later; the app is notarized. Download the DMG from the [releases page](https://github.com/zyvorai/zyvor-argus-site/releases), open it and drag **Zyvor Argus** to Applications. The app runs its own server on this Mac only. On first run it downloads a test browser (several hundred MB), so it needs an internet connection once.
 
 To uninstall, quit from the menu (closing the window only hides it) and delete the app from Applications. To remove its data too, delete:
 
